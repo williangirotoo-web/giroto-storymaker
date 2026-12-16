@@ -15,8 +15,7 @@ export default function Orcamento() {
   const [dados, setDados] = useState<Dados | null>(null)
   const [erro, setErro] = useState('')
   const [loading, setLoading] = useState(false)
-  const [aba, setAba] = useState<'vivo' | 'eco'>('vivo')
-
+  
   async function entrar(c: string, silencioso = false) {
     setLoading(true)
     setErro('')
@@ -93,101 +92,123 @@ export default function Orcamento() {
   }
 
   /* ───────── PÁGINA DE VALORES ───────── */
-  const lista = aba === 'vivo' ? dados.aoVivo : dados.economico
-  const tipo = aba === 'vivo' ? 'Ao vivo nas redes' : 'Vídeo editado para os noivos'
+  const irPara = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+  const Secao = ({ id, numero, titulo, selo, texto, pontos, lista, tipo, cor }: {
+    id: string; numero: string; titulo: string; selo: string; texto: string; pontos: string[]; lista: Pacote[]; tipo: string; cor: string
+  }) => (
+    <section id={id} className="scroll-mt-16 px-4 pt-12 max-w-5xl mx-auto">
+      <div className="rounded-3xl p-5 sm:p-8 mb-5 border" style={{ background: 'linear-gradient(160deg,#1c1610,#0f0c08)', borderColor: cor + '55' }}>
+        <span className="inline-block text-[11px] font-bold tracking-widest px-3 py-1 rounded-full mb-4 text-black" style={{ background: cor }}>{numero} · {selo}</span>
+        <h2 className="text-2xl sm:text-4xl font-bold leading-tight mb-3">{titulo}</h2>
+        <p className="text-gray-300 text-[15px] leading-relaxed mb-5">{texto}</p>
+        <ul className="grid sm:grid-cols-2 gap-2.5">
+          {pontos.map(t => (
+            <li key={t} className="flex gap-2.5 text-sm text-gray-200 leading-snug"><span style={{ color: cor }} className="mt-0.5">●</span>{t}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-4">
+        {lista.map(p => (
+          <div
+            key={p.id}
+            className="relative rounded-2xl p-5 border flex flex-col"
+            style={{
+              background: p.destaque ? 'linear-gradient(180deg,#2a2012,#14100b)' : '#14100b',
+              borderColor: p.destaque ? cor : 'rgba(255,255,255,0.08)',
+            }}
+          >
+            {p.destaque && (
+              <span className="absolute -top-2.5 right-4 text-[10px] font-bold px-3 py-0.5 rounded-full text-black" style={{ background: cor }}>★ MAIS COMPLETO</span>
+            )}
+            <div className="flex items-baseline justify-between gap-3 mb-1">
+              <p className="text-xs tracking-widest uppercase text-gray-400">{p.nome}</p>
+              <p className="text-3xl font-bold" style={{ color: cor }}>{brl(p.preco)}</p>
+            </div>
+            <p className="text-xs text-gray-500 mb-4">Entrada de {brl(p.entrada)} + {p.parcelas}x de {brl(p.parcela)}</p>
+            <ul className="space-y-2 mb-5 flex-1">
+              {p.itens.map(it => (
+                <li key={it} className="flex gap-2 text-sm text-gray-200 leading-snug"><span style={{ color: cor }}>✓</span>{it}</li>
+              ))}
+            </ul>
+            <button
+              onClick={() => reservar(p, tipo)}
+              className="w-full rounded-xl py-3.5 font-bold text-[15px] active:scale-[0.98] transition-transform"
+              style={p.destaque ? { background: cor, color: '#000' } : { border: `1px solid ${cor}`, color: cor }}
+            >
+              Quero este pacote
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
 
   return (
-    <main className="min-h-screen pb-20" style={{ background: '#0a0806' }}>
-      <style>{`@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.sobe{animation:subir .6s ease both}`}</style>
+    <main className="min-h-screen pb-24" style={{ background: '#0a0806' }}>
+      <style>{`
+        @keyframes subir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        .sobe{animation:subir .55s ease both}
+        @media (prefers-reduced-motion:reduce){.sobe{animation:none}}
+        html{scroll-behavior:smooth}
+      `}</style>
 
-      <header className="relative overflow-hidden text-center px-5 pt-12 pb-10" style={{ background: 'radial-gradient(ellipse at top,#2a2012,#0a0806 75%)' }}>
-        <p className="text-xs tracking-[0.3em] uppercase mb-3 sobe" style={{ color: GOLD }}>Proposta exclusiva</p>
-        <h1 className="text-3xl md:text-5xl font-bold mb-3 sobe" style={{ animationDelay: '.1s' }}>Seu casamento contado <span style={{ color: GOLD }}>em tempo real</span></h1>
-        <p className="max-w-xl mx-auto text-gray-400 text-sm md:text-base leading-relaxed sobe" style={{ animationDelay: '.2s' }}>
-          Vânia Giroto registra cada momento com olhar de quem vive o evento. Escolha como você quer receber e reserve sua data.
+      <header className="text-center px-5 pt-10 pb-8" style={{ background: 'radial-gradient(ellipse at top,#2a2012,#0a0806 75%)' }}>
+        <p className="text-[11px] tracking-[0.3em] uppercase mb-3 sobe" style={{ color: GOLD }}>Proposta exclusiva</p>
+        <h1 className="text-[28px] sm:text-5xl font-bold leading-tight mb-3 sobe" style={{ animationDelay: '.08s' }}>
+          Seu casamento <span style={{ color: GOLD }}>eternizado</span>
+        </h1>
+        <p className="max-w-md mx-auto text-gray-400 text-[15px] leading-relaxed sobe" style={{ animationDelay: '.16s' }}>
+          Vânia Giroto registra cada momento com olhar de quem vive o evento. Escolha a opção que combina com você.
         </p>
-        <div className="max-w-md mx-auto mt-8 rounded-2xl overflow-hidden border sobe" style={{ borderColor: 'rgba(212,168,67,0.25)', animationDelay: '.3s' }}>
+        <div className="max-w-xs sm:max-w-sm mx-auto mt-6 rounded-2xl overflow-hidden border sobe" style={{ borderColor: 'rgba(212,168,67,0.25)', animationDelay: '.24s' }}>
           <video src="/videos/hero-video.mp4" poster="/videos/hero-poster.jpg" autoPlay muted loop playsInline preload="metadata" className="w-full block" />
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="flex gap-2 p-1 rounded-full mx-auto max-w-md mb-8 border" style={{ background: '#14100b', borderColor: 'rgba(212,168,67,0.2)' }}>
-          {([['vivo', 'Ao vivo nas redes'], ['eco', 'Vídeo para os noivos']] as const).map(([k, t]) => (
-            <button
-              key={k}
-              onClick={() => setAba(k)}
-              className="flex-1 rounded-full py-2.5 text-xs md:text-sm font-semibold transition-all"
-              style={aba === k ? { background: `linear-gradient(135deg,${GOLD},#f0d98a)`, color: '#000' } : { color: '#9a9a9a' }}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+      <nav className="sticky top-0 z-40 px-3 py-2.5 backdrop-blur-md border-y flex gap-2 justify-center" style={{ background: 'rgba(10,8,6,0.92)', borderColor: 'rgba(212,168,67,0.15)' }}>
+        <button onClick={() => irPara('opcao-1')} className="flex-1 max-w-[190px] rounded-full py-2 text-xs font-semibold border" style={{ borderColor: GOLD, color: GOLD }}>1 · Story ao vivo</button>
+        <button onClick={() => irPara('opcao-2')} className="flex-1 max-w-[190px] rounded-full py-2 text-xs font-semibold border" style={{ borderColor: '#9ecbff', color: '#9ecbff' }}>2 · Vídeo privado</button>
+      </nav>
 
-        <p className="text-center text-gray-400 text-sm max-w-xl mx-auto mb-8 leading-relaxed">
-          {aba === 'vivo'
-            ? 'Os stories e reels são gravados, editados e postados no perfil da noiva durante o evento, enquanto a festa acontece.'
-            : 'Os vídeos do evento são gravados e editados, e você recebe o arquivo pronto para guardar e compartilhar quando quiser. Sem postagem durante o evento.'}
-        </p>
+      <Secao
+        id="opcao-1" numero="OPÇÃO 1" selo="MAIS PROCURADA" cor={GOLD} tipo="Story ao vivo"
+        titulo="Story ao vivo"
+        texto="Seu casamento acontece e já vai para as redes. Eu gravo, edito na hora e posto no perfil da noiva durante o evento, para amigos e família que não puderam ir acompanharem em tempo real."
+        pontos={['Stories e reels editados durante o evento', 'Postado direto no perfil da noiva', 'Todo mundo acompanha a festa na hora', 'Melhores momentos no final']}
+        lista={dados.aoVivo}
+      />
 
-        <div key={aba} className="grid md:grid-cols-3 gap-5">
-          {lista.map((p, i) => (
-            <div
-              key={p.id}
-              className="sobe relative rounded-3xl p-6 border flex flex-col"
-              style={{
-                animationDelay: `${i * 0.12}s`,
-                background: p.destaque ? 'linear-gradient(180deg,#2a2012,#14100b)' : '#14100b',
-                borderColor: p.destaque ? GOLD : 'rgba(212,168,67,0.2)',
-                boxShadow: p.destaque ? '0 10px 40px rgba(212,168,67,0.15)' : 'none',
-              }}
-            >
-              {p.destaque && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-[11px] font-bold px-4 py-1 rounded-full text-black whitespace-nowrap" style={{ background: GOLD }}>
-                  ★ MAIS COMPLETO
-                </span>
-              )}
-              <p className="text-sm tracking-widest uppercase text-gray-400 mb-1">{p.nome}</p>
-              <p className="text-4xl font-bold mb-1" style={{ color: GOLD }}>{brl(p.preco)}</p>
-              <p className="text-xs text-gray-500 mb-5">entrada de {brl(p.entrada)} + {p.parcelas}x de {brl(p.parcela)}</p>
-              <ul className="space-y-2.5 mb-6 flex-1">
-                {p.itens.map(it => (
-                  <li key={it} className="flex gap-2 text-sm text-gray-200"><span style={{ color: GOLD }}>✓</span>{it}</li>
-                ))}
-              </ul>
-              <button
-                onClick={() => reservar(p, tipo)}
-                className="w-full rounded-xl py-3 font-bold transition-transform active:scale-95"
-                style={p.destaque ? { background: `linear-gradient(135deg,${GOLD},#f0d98a)`, color: '#000' } : { border: `1px solid ${GOLD}`, color: GOLD }}
-              >
-                Quero reservar minha data
-              </button>
-            </div>
-          ))}
-        </div>
+      <Secao
+        id="opcao-2" numero="OPÇÃO 2" selo="MAIS ECONÔMICA" cor="#9ecbff" tipo="Vídeo privado (sem postagem)"
+        titulo="Vídeo privado, sem postar"
+        texto="Prefere guardar só para vocês? Eu gravo e edito o vídeo do seu evento e entrego o arquivo pronto para os noivos. Nada é postado nas redes: fica privado, do jeito que você quiser compartilhar."
+        pontos={['Arquivo editado entregue para os noivos', 'Nenhuma postagem nas redes sociais', 'Privacidade total do seu evento', 'Melhores momentos incluídos']}
+        lista={dados.economico}
+      />
 
-        <section className="mt-12 rounded-3xl p-6 border text-sm text-gray-300 leading-relaxed" style={{ background: '#14100b', borderColor: 'rgba(212,168,67,0.2)' }}>
+      <section className="px-4 pt-12 max-w-3xl mx-auto">
+        <div className="rounded-3xl p-5 sm:p-7 border text-sm text-gray-300 leading-relaxed" style={{ background: '#14100b', borderColor: 'rgba(212,168,67,0.2)' }}>
           <h2 className="font-bold text-lg mb-3" style={{ color: GOLD }}>Como funciona a reserva</h2>
-          <ul className="space-y-2">
-            <li>1. Você escolhe o pacote e chama a Vânia no WhatsApp.</li>
-            <li>2. A data é garantida com a entrada de {dados.entradaPercentual}% do valor.</li>
-            <li>3. O restante é dividido em 2 parcelas.</li>
-            <li>4. No dia, é só curtir. Nós cuidamos do resto.</li>
-          </ul>
+          <ol className="space-y-2">
+            <li><b className="text-white">1.</b> Escolha o pacote e fale com a Vânia no WhatsApp.</li>
+            <li><b className="text-white">2.</b> A data é garantida com a entrada de {dados.entradaPercentual}%.</li>
+            <li><b className="text-white">3.</b> O restante é dividido em 2 parcelas.</li>
+            <li><b className="text-white">4.</b> No dia, é só curtir. Nós cuidamos do resto.</li>
+          </ol>
           <p className="text-xs text-gray-500 mt-4">Valores para casamentos em Umuarama e região. Outras cidades e tipos de evento: consulte a Vânia.</p>
-        </section>
-
-        <p className="text-center text-xs text-gray-600 mt-8">Giroto Story Maker · Umuarama PR · Esta proposta é pessoal, não compartilhe o link.</p>
-      </div>
+        </div>
+        <p className="text-center text-xs text-gray-600 mt-8">Giroto Story Maker · Umuarama PR<br />Proposta pessoal, não compartilhe este link.</p>
+      </section>
 
       <a
         href={`https://wa.me/${WA}?text=${encodeURIComponent('Olá Vânia! Estou vendo a proposta e tenho uma dúvida.')}`}
         target="_blank" rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+        className="fixed bottom-4 right-4 z-50 h-12 w-12 sm:w-auto sm:h-14 sm:pl-4 sm:pr-5 rounded-full flex items-center justify-center gap-2 text-sm font-bold text-white"
         style={{ background: '#25d366', boxShadow: '0 4px 20px rgba(37,211,102,0.45)' }}
         aria-label="Falar no WhatsApp"
-      >💬</a>
+      ><span className="text-xl">💬</span><span className="hidden sm:inline">Tirar dúvida</span></a>
     </main>
   )
 }
