@@ -197,7 +197,22 @@ export default function Orcamento() {
             <li><b className="text-white">3.</b> O restante é dividido em 2 parcelas.</li>
             <li><b className="text-white">4.</b> No dia, é só curtir. Nós cuidamos do resto.</li>
           </ol>
-          <p className="text-xs text-gray-500 mt-4">Valores para casamentos em Umuarama e região. Outras cidades e tipos de evento: consulte a Vânia.</p>
+        </div>
+
+        <div className="rounded-3xl p-5 sm:p-7 border mt-4 text-sm leading-relaxed" style={{ background: 'linear-gradient(160deg,#1c1610,#0f0c08)', borderColor: 'rgba(212,168,67,0.35)' }}>
+          <h2 className="font-bold text-lg mb-3" style={{ color: GOLD }}>📍 Deslocamento</h2>
+          <ul className="space-y-3 text-gray-200">
+            <li className="flex gap-2.5"><span style={{ color: GOLD }}>✓</span><span><b className="text-white">Dentro de Umuarama PR:</b> sem custo de deslocamento.</span></li>
+            <li className="flex gap-2.5"><span style={{ color: GOLD }}>✓</span><span><b className="text-white">Fora de Umuarama:</b> cobramos o deslocamento. Consulte o valor para a sua região.</span></li>
+          </ul>
+          <button
+            onClick={() => window.open(`https://wa.me/${WA}?text=${encodeURIComponent('Olá Vânia! Vi a proposta e quero consultar o valor do deslocamento para a minha região.\n\n📍 Cidade do evento: ')}`, '_blank')}
+            className="w-full mt-5 rounded-xl py-3.5 font-bold text-[15px] active:scale-[0.98] transition-transform"
+            style={{ border: `1px solid ${GOLD}`, color: GOLD }}
+          >
+            Consultar deslocamento para minha região
+          </button>
+          <p className="text-xs text-gray-500 mt-4">Valores dos pacotes para casamentos. Outros tipos de evento: consulte a Vânia.</p>
         </div>
         <p className="text-center text-xs text-gray-600 mt-8">Giroto Story Maker · Umuarama PR<br />Proposta pessoal, não compartilhe este link.</p>
       </section>
