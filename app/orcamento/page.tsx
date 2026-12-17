@@ -168,13 +168,13 @@ export default function Orcamento() {
       </header>
 
       <nav className="sticky top-0 z-40 px-3 py-2.5 backdrop-blur-md border-y flex gap-2 justify-center" style={{ background: 'rgba(10,8,6,0.92)', borderColor: 'rgba(212,168,67,0.15)' }}>
-        <button onClick={() => irPara('opcao-1')} className="flex-1 max-w-[190px] rounded-full py-2 text-xs font-semibold border" style={{ borderColor: GOLD, color: GOLD }}>1 · Story ao vivo</button>
+        <button onClick={() => irPara('opcao-1')} className="flex-1 max-w-[190px] rounded-full py-2 text-xs font-semibold border" style={{ borderColor: GOLD, color: GOLD }}>1 · Story em tempo real</button>
         <button onClick={() => irPara('opcao-2')} className="flex-1 max-w-[190px] rounded-full py-2 text-xs font-semibold border" style={{ borderColor: '#9ecbff', color: '#9ecbff' }}>2 · Vídeo privado</button>
       </nav>
 
       <Secao
-        id="opcao-1" numero="OPÇÃO 1" selo="MAIS PROCURADA" cor={GOLD} tipo="Story ao vivo"
-        titulo="Story ao vivo"
+        id="opcao-1" numero="OPÇÃO 1" selo="MAIS PROCURADA" cor={GOLD} tipo="Story em tempo real"
+        titulo="Story em tempo real"
         texto="Seu casamento acontece e já vai para as redes. Eu gravo, edito na hora e posto no perfil da noiva durante o evento, para amigos e família que não puderam ir acompanharem em tempo real."
         pontos={['Stories e reels editados durante o evento', 'Postado direto no perfil da noiva', 'Todo mundo acompanha a festa na hora', 'Melhores momentos no final']}
         lista={dados.aoVivo}
