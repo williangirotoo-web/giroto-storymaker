@@ -344,6 +344,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── VÍDEOS: NOSSO TRABALHO ──────────────────────────── */}
+      <section id="videos" className="py-20 bg-[#0a0806] relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-10 animate-on-scroll">
+            <span className="text-[#d4a843] text-xs font-semibold tracking-widest uppercase">Nosso trabalho</span>
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mt-3 mb-3">Veja o Story Maker em ação</h2>
+            <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto">Bastidores reais de quem registra e posta o seu evento em tempo real, em Umuarama PR e região.</p>
+          </div>
+          <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 -mx-6 px-6 md:mx-0 md:px-0">
+            {[
+              { src: '/videos/story-1.mp4', poster: '/videos/story-1-poster.jpg', legenda: 'Para você viver tudo e reviver depois' },
+              { src: '/videos/story-2.mp4', poster: '/videos/story-2-poster.jpg', legenda: 'Making off da noiva em tempo real' },
+              { src: '/videos/hero-video.mp4', poster: '/videos/hero-poster.jpg', legenda: 'Cobertura completa do seu evento' },
+            ].map((v, i) => (
+              <div key={v.src} className="animate-on-scroll snap-center shrink-0 w-[72%] sm:w-[45%] md:w-auto" style={{ animationDelay: `${i * 0.15}s` }}>
+                <div className="relative rounded-2xl overflow-hidden border border-[rgba(212,168,67,0.3)] aspect-[9/16] bg-[#1c1610]" style={{ boxShadow: '0 10px 40px rgba(212,168,67,0.12)' }}>
+                  <video src={v.src} poster={v.poster} autoPlay muted loop playsInline preload="none" aria-label={v.legenda} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-sm font-semibold text-white" style={{ background: 'linear-gradient(transparent,rgba(0,0,0,0.85))' }}>{v.legenda}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── SERVIÇOS ────────────────────────────────────────── */}
       <section id="servicos" className="py-24 bg-[#0a0806] relative">
         <div className="max-w-6xl mx-auto px-6">
